@@ -49,3 +49,6 @@ with
 
 select * from BONUS;
 ```
+
+## 3. JOIN 시각화 사이트
+https://sql-joins.leopard.in.ua/
