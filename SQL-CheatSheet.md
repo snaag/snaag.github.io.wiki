@@ -1,4 +1,4 @@
-## 기준일자 전후로 +, - 하기
+## 1. 기준일자 전후로 +, - 하기
 ### DATE_ADD(기준날짜, INTERVAL)
 - `SELECT DATE_ADD(NOW(), INTERVAL 1 SECOND)`
 - `SELECT DATE_ADD(NOW(), INTERVAL 1 MINUTE)`
@@ -11,7 +11,7 @@
 ### DATE_SUB(기준날짜, INTERVAL)
 - `SELECT DATE_SUB(NOW(), INTERVAL 1 SECOND)`
 
-## 임시 테이블 만들기
+## 2. 임시 테이블 만들기
 
 std | grade | percent
 -- | -- | --
