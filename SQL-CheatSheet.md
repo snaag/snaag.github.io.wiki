@@ -150,3 +150,16 @@ FROM your_table
 WHERE your_date_column = '2024-10-01';
 ```
 
+## 6. 임시 테이블
+```sql
+WITH 
+  T1 AS ( ... ),
+  T2 AS ( ... ),
+  T3 AS ( ...)
+
+SELECT *
+FROM T1, T2, T3
+```
+
+`WITH AS` 구문으로 만들고, 각 임시 테이블 간에는 `,` 로 구분함
+그리고 마지막 임시 테이블 시에는 `,` 붙이지 않음 
