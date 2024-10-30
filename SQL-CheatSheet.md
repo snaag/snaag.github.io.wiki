@@ -52,3 +52,29 @@ select * from BONUS;
 
 ## 3. JOIN 시각화 사이트
 https://sql-joins.leopard.in.ua/
+
+## 4. 윈도우 함수
+- 행 집합 (= 윈도우) 에 대해 계산을 수행하고, 각 행에 대한 결과 반환
+- `over()` 와 같이 사용
+
+### 윈도우 함수 예시
+- row_number(), rank(), dense_rank(), lead(), lag(), sum(), avg(), min(), max()
+
+### 사용 예시
+```sql
+SELECT
+   *,
+   ROW_NUMBER() OVER (PARTITION BY EMP_NO ORDER BY SCORE DESC) as rn
+FROM EMPLOYEE
+```
+
+`EMP_NO` 별로 partition 을 나눠서 행에 번호(row_number) 를 매기는데, 이 때 score 가 큰 값부터 1번
+
+### cf. over 와 group by 
+- group by
+  - 데이터를 특정 기준에 따라 그룹화
+  - 각 그룹별로 집계 함수(예: SUM(), AVG(), MAX(), MIN(), 등)를 적용하여 그 결과를 요약해서 반환
+- over
+  - 데이터를 그룹화하지만 각 그룹의 개별 행을 유지하면서 각 행에 대해 계산을 수행
+  - ex. `SUM() OVER(...)`는 주어진 파티션(그룹) 내 모든 행에 대해 합계를 계산하지만, **각 행의 원래 데이터를 보존하면서 해당 합계를 각 행에 계속 표시**
+
