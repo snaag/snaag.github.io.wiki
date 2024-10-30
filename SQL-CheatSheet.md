@@ -80,9 +80,23 @@ FROM EMPLOYEE
 
 ```sql
 # GROUP BY
-
-
+select book_id, sum(sales)
+from book_sales
+where year(sales_date) = 2022 and month(sales_date) = 1
+group by book_id
+order by book_id
 ```
+
+book_id | sum(sales)
+-- | --
+1 | 35
+2 | 66
+3 | 51
+4 | 60
+5 | 105
+6 | 46
+7 | 86
+
 
 
 ```sql
