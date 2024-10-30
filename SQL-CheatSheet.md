@@ -142,3 +142,11 @@ book_id | sales_date | sales | total
 3 | 2022-01-25 00:00:00 | 3 | 51
 3 | 2022-01-28 00:00:00 | 1 | 51
 
+## 5. 날짜 비교 (Date)
+```sql
+# SQL
+SELECT *
+FROM your_table
+WHERE your_date_column = '2024-10-01';
+```
+
