@@ -164,7 +164,7 @@ FROM T1, T2, T3
 `WITH AS` 구문으로 만들고, 각 임시 테이블 간에는 `,` 로 구분함
 그리고 마지막 임시 테이블 시에는 `,` 붙이지 않음 
 
-## 6. Datetime 에서 yyyy-MM-dd 만 출력하기
+## 7. Datetime 에서 yyyy-MM-dd 만 출력하기
 ### MySQL
 ```sql
 SELECT DATE('2022-04-11 00:00:00') AS date_only;
@@ -175,7 +175,7 @@ SELECT DATE('2022-04-11 00:00:00') AS date_only;
 SELECT CAST(TIMESTAMP '2022-04-11 00:00:00' AS DATE) AS date_only;
 ```
 
-## 7. Date 에서 yyyy-MM-dd 만 출력하기
+## 8. Date 에서 yyyy-MM-dd 만 출력하기
 ### MySQL
 ```sql
 SELECT DATE_FORMAT(REVIEW_DATE, '%Y-%m-%d') AS date_only
@@ -184,4 +184,11 @@ SELECT DATE_FORMAT(REVIEW_DATE, '%Y-%m-%d') AS date_only
 ### Trino
 ```sql
 SELECT date_format(REVIEW_DATE, '%Y-%m-%d') AS date_only
+```
+
+## 9. yyyyMMdd (20241101) 형식의 날짜 조정
+```sql
+-- trino
+SELECT *, date_format(CAST(CONCAT(SUBSTR(dt, 1, 4), '-', SUBSTR(dt, 5, 2), '-', SUBSTR(dt, 7, 2)) AS DATE) - INTERVAL '1' DAY, 'yyyyMMdd') AS PreviousDay
+FROM T1
 ```
